@@ -53,8 +53,96 @@
     h1 {
       font-size: clamp(1.8rem, 1.5rem + 1.5vw, 2.2rem);
       font-weight: 500;
-      margin-bottom: 0.15rem;
       letter-spacing: -0.01em;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .identity h1 {
+      min-width: 0;
+    }
+
+    .alias {
+      color: var(--muted);
+      font-size: 0.48em;
+      font-style: italic;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .portrait-frame {
+      position: relative;
+      flex: 0 0 5rem;
+      width: 5rem;
+      height: 3.41rem;
+      transform: rotate(-5deg);
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+    }
+
+    .portrait-note {
+      position: absolute;
+      top: -1.7rem;
+      left: 50%;
+      color: var(--muted);
+      font-size: 0.65rem;
+      font-style: italic;
+      line-height: 1;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    .portrait-note svg {
+      position: absolute;
+      top: calc(100% + 0.05rem);
+      left: 50%;
+      width: 1.3rem;
+      height: 1.3rem;
+      overflow: visible;
+      transform: translateX(-50%);
+    }
+
+    .portrait-note path {
+      fill: none;
+      stroke: var(--muted);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.2;
+    }
+
+    .portrait-frame::before,
+    .portrait-frame::after {
+      position: absolute;
+      z-index: 1;
+      width: 0.8rem;
+      height: 1rem;
+      content: "";
+      pointer-events: none;
+    }
+
+    .portrait-frame::before {
+      top: -0.25rem;
+      right: -0.25rem;
+      border-top: 1px solid var(--muted);
+      border-right: 1px solid var(--muted);
+    }
+
+    .portrait-frame::after {
+      bottom: -0.25rem;
+      left: -0.25rem;
+      border-bottom: 1px solid var(--muted);
+      border-left: 1px solid var(--muted);
     }
 
     .tagline {
@@ -244,7 +332,18 @@
   <button class="toggle" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
 
   <div class="wrap">
-    <h1>Ashutosh Soni</h1>
+    <div class="identity">
+      <div class="portrait-frame">
+        <span class="portrait-note">
+          pretending to be locked in
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1c0 7-2 12-6 18m0 0 0-6m0 6 6-2" />
+          </svg>
+        </span>
+        <img src="profile-photo.png" alt="Ashutosh Soni" />
+      </div>
+      <h1>Ashutosh Soni <span class="alias">(a.k.a skill issue)</span></h1>
+    </div>
     <p class="tagline">Computer Engg. Undergrad · Coimbatore / Bengaluru</p>
     <p>
       I am a Junior (third) year undergrad interested in machine learning, quantitative research, and systems programming.
@@ -260,27 +359,27 @@
     <p>You've made it this far, might as well see what goes on <a href="/notes.html">inside my head.</a></p>
     <div class="info-grid">
       <div class="info-panel">
+        <h2>Currently working on</h2>
+        <ul>
+          <li><a href="https://github.com/ASHUTOSH-06-SONI/gemma.rs" target="_blank">Inference Engine</a></li>
+          <li><a href="https://github.com/ASHUTOSH-06-SONI/trading-engine" target="_blank">re-write to C++ (and not rust?)</a></li>
+          <li><a href="https://github.com/ASHUTOSH-06-SONI/DexSYS" target="_blank">Perp futures loading?</a></li>
+          <li>Reading and implementing papers —
+            <ul>
+              <li><a href="https://arxiv.org/pdf/2501.17161" target="_blank">SFT Memorizes, RL Generalizes</a></li>
+              <li><a href="https://arxiv.org/abs/2606.30406" target="_blank">MOPD</a></li>
+              <li><a href="https://arxiv.org/pdf/2410.21545" target="_blank">CARMO</a></li>
+              <li><a href="https://people.freebsd.org/~lstewart/articles/cpumemory.pdf" target="_blank">What Every Programmer Must Know About Memory</a></li>
+            </ul>
+          </li>
+        </ul>
+
         <h2>Stuff I know</h2>
         <ul>
           <li>Languages- C, C++, Python, Currently Learning Rust </li>
           <li>Libraries - NumPy, PANDAS, Scikit Learn, Pytorch </li>
           <li>Also worked with Tensorflow and XGBoost </li>
           <li>DB- MySQL, PostgreSQL, Redis </li>
-        </ul>
-
-        <h2>Currently working on</h2>
-        <ul>
-          <li>Finding Alphas at <a href="https://worldquantbrain.com/consultant" target="_blank">Worldquant Brain</a></li>
-          <li>Inference engine from scratch</li>
-          <li>Problem solving for fun on Codeforces, AtCoder and CSES</li>
-        </ul>
-
-        <h2>Reading / Implementing</h2>
-        <ul>
-          <li><a href="https://arxiv.org/abs/2205.14135" target="_blank">Flash Attention</a></li>
-          <li><a href="https://arxiv.org/abs/2006.11239" target="_blank">DDPM</a></li>
-          <li><a href="https://people.freebsd.org/~lstewart/articles/cpumemory.pdf" target="_blank">What Every Programmer Must Know About Memory</a></li>
-          <li><a href="https://arxiv.org/abs/2210.17323" target="_blank">GPTQ</a></li>
         </ul>
       </div>
 
